@@ -1,0 +1,26 @@
+{
+  "name": "qa-playwright-framework",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript test automation framework: E2E, API and accessibility tests with CI on GitHub Actions.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "node demo-app/server.mjs",
+    "test": "playwright test",
+    "test:e2e": "playwright test --project=e2e-chromium --project=e2e-firefox",
+    "test:api": "playwright test --project=api",
+    "test:a11y": "playwright test --project=a11y",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.15.0",
+    "typescript": "5.8.3"
+  },
+  "overrides": {
+    "playwright-core": "$@playwright/test"
+  }
+}

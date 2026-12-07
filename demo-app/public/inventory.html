@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>MedShop · Products</title></head><body><header><strong>MedShop</strong><nav><a href="/cart" data-test="cart-link">Cart (<span data-test="cart-count">0</span>)</a> · <button class="secondary" data-test="logout">Log out</button></nav></header>
+<main><h1>Products</h1><ul class="products" data-test="product-list"></ul></main>
+<script src="/app.js"></script><script>
+requireLogin();
+(async () => {
+  const list = document.querySelector('[data-test="product-list"]');
+  for (const p of await api('/api/products')) {
+    const li = document.createElement('li');
+    li.dataset.test = 'product';
+    li.innerHTML = '<div><h2 data-test="product-name" style="margin:0;font-size:1.1rem"></h2><span data-test="product-price"></span></div>';
+    li.querySelector('h2').textContent = p.name;
+    li.querySelector('span').textContent = money(p.price);
+    const btn = document.createElement('button');
+    btn.dataset.test = 'add-to-cart';
+    btn.textContent = p.stock ? 'Add to cart' : 'Out of stock';
+    btn.disabled = !p.stock;
+    btn.setAttribute('aria-label', p.stock ? 'Add ' + p.name + ' to cart' : p.name + ' is out of stock');
+    btn.onclick = async () => { await api('/api/cart', { method: 'POST', body: { productId: p.id } }); refreshBadge(); };
+    li.append(btn); list.append(li);
+  }
+  refreshBadge();
+})();
+</script></body></html>

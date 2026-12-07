@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>MedShop · Cart</title></head><body><header><strong>MedShop</strong><nav><a href="/cart" data-test="cart-link">Cart (<span data-test="cart-count">0</span>)</a> · <button class="secondary" data-test="logout">Log out</button></nav></header>
+<main><h1>Your cart</h1><div data-test="cart-items"></div>
+<p class="total">Total: <span data-test="cart-total">€0.00</span></p>
+<a href="/inventory">Continue shopping</a> <button data-test="checkout">Checkout</button></main>
+<script src="/app.js"></script><script>
+requireLogin();
+async function render(cart) {
+  const box = document.querySelector('[data-test="cart-items"]');
+  box.innerHTML = cart.items.length ? '' : '<p data-test="empty-cart">Your cart is empty.</p>';
+  for (const i of cart.items) {
+    const row = document.createElement('div');
+    row.className = 'cart-item'; row.dataset.test = 'cart-item';
+    row.innerHTML = '<span data-test="item-name"></span><span data-test="item-qty"></span><span data-test="item-subtotal"></span>';
+    row.children[0].textContent = i.name; row.children[1].textContent = 'Qty: ' + i.qty; row.children[2].textContent = money(i.subtotal);
+    const rm = document.createElement('button'); rm.className = 'secondary'; rm.dataset.test = 'remove'; rm.textContent = 'Remove';
+    rm.setAttribute('aria-label', 'Remove ' + i.name);
+    rm.onclick = async () => { render(await api('/api/cart/' + i.productId, { method: 'DELETE' })); refreshBadge(); };
+    row.append(rm); box.append(row);
+  }
+  document.querySelector('[data-test="cart-total"]').textContent = money(cart.total);
+  document.querySelector('[data-test="checkout"]').disabled = !cart.items.length;
+}
+api('/api/cart').then(render); refreshBadge();
+document.querySelector('[data-test="checkout"]').onclick = () => location.href = '/checkout';
+</script></body></html>

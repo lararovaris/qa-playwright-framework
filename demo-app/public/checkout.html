@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>MedShop · Checkout</title></head><body><header><strong>MedShop</strong><nav><a href="/cart" data-test="cart-link">Cart (<span data-test="cart-count">0</span>)</a> · <button class="secondary" data-test="logout">Log out</button></nav></header>
+<main><h1>Checkout</h1>
+<form id="checkout" novalidate>
+<div class="error" role="alert" data-test="error" hidden></div>
+<label>First name<input name="firstName" autocomplete="given-name" data-test="first-name"></label>
+<label>Last name<input name="lastName" autocomplete="family-name" data-test="last-name"></label>
+<label>Postal code<input name="postalCode" autocomplete="postal-code" data-test="postal-code"></label>
+<button type="submit" data-test="place-order">Place order</button>
+</form></main>
+<script src="/app.js"></script><script>
+requireLogin(); refreshBadge();
+document.getElementById('checkout').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  try {
+    const order = await api('/api/orders', { method: 'POST', body });
+    sessionStorage.setItem('lastOrder', JSON.stringify(order));
+    location.href = '/complete';
+  } catch (ex) { showError(document.querySelector('[data-test="error"]'), ex.message); }
+});
+</script></body></html>

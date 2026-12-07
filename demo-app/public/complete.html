@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>MedShop · Order complete</title></head><body><header><strong>MedShop</strong><nav><a href="/cart" data-test="cart-link">Cart (<span data-test="cart-count">0</span>)</a> · <button class="secondary" data-test="logout">Log out</button></nav></header>
+<main><h1 data-test="complete-header">Thank you for your order!</h1>
+<p>Order ID: <code data-test="order-id"></code></p><p>Total paid: <strong data-test="order-total"></strong></p>
+<a href="/inventory">Back to products</a></main>
+<script src="/app.js"></script><script>
+requireLogin(); refreshBadge();
+const o = JSON.parse(sessionStorage.getItem('lastOrder') || '{}');
+document.querySelector('[data-test="order-id"]').textContent = o.id || '';
+document.querySelector('[data-test="order-total"]').textContent = o.total != null ? money(o.total) : '';
+</script></body></html>
