@@ -14,7 +14,7 @@ requireLogin();
     btn.dataset.test = 'add-to-cart';
     btn.textContent = p.stock ? 'Add to cart' : 'Out of stock';
     btn.disabled = !p.stock;
-    btn.setAttribute('aria-label', p.stock ? 'Add ' + p.name + ' to cart' : p.name + ' is out of stock');
+    btn.setAttribute('aria-label', p.stock ? 'Add to cart: ' + p.name : 'Out of stock: ' + p.name);
     btn.onclick = async () => { await api('/api/cart', { method: 'POST', body: { productId: p.id } }); refreshBadge(); };
     li.append(btn); list.append(li);
   }
