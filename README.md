@@ -72,5 +72,5 @@ npm run report         # open the last HTML report
 
 ## About me
 
-Lara Rovaris, Senior QA / QA Lead with 12+ years in healthcare tech, connected-fleet telemetry and web/mobile products. Based in Spain, open to remote.
+Lara Rovaris, Senior QA / QA Lead with 14 years in QA, across healthcare tech, connected-fleet telemetry and web/mobile products. Based in Spain, open to remote.
 [LinkedIn](https://www.linkedin.com/in/lara-souza-rovaris)
